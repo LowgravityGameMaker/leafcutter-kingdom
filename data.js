@@ -1,7 +1,8 @@
 const GAME_CONFIG = {
   GRID_COLS: 4,
   GRID_ROWS: 5,
-  TICK_MS: 1000,
+  SUB_TICK_MS: 5000,
+  TICKS_PER_DAY: 24,
   DAYS_PER_SEASON: 30,
   OPTIMAL_TEMP: 25.0,
   OPTIMAL_HUMID_MIN: 90,
@@ -12,19 +13,19 @@ const GAME_CONFIG = {
 };
 
 const ROOM_TYPES = {
-  queen: { id: "queen", name: "여왕의 방", caste: "gardener", desc: "여왕개미가 산란하는 중심 방" },
-  storage: { id: "storage", name: "창고", caste: "minor", desc: "채집한 이파리와 꽃잎 임시 보관" },
-  workshop: { id: "workshop", name: "작업실", caste: "media", desc: "이파리를 자르고 세척하여 가공" },
-  egg: { id: "egg", name: "알 방", caste: "gardener", desc: "산란된 알을 보호하고 관리" },
-  larva: { id: "larva", name: "애벌레 방", caste: "gardener", desc: "애벌레에게 버섯을 먹여 양육" },
-  pupa: { id: "pupa", name: "번데기 방", caste: "gardener", desc: "번데기가 우화할 때까지 보호" },
-  newborn: { id: "newborn", name: "신생 개미 방", caste: "gardener", desc: "갓 태어난 개미가 외골격을 굳히는 곳" },
-  princess: { id: "princess", name: "공주개미 방", caste: "gardener", desc: "결혼비행을 앞둔 공주개미 대기실" },
-  male: { id: "male", name: "수개미 방", caste: "gardener", desc: "결혼비행을 앞둔 수개미 대기실" },
-  fungus: { id: "fungus", name: "버섯 농장 방", caste: "gardener", desc: "가공된 잎으로 공생 버섯 재배" },
-  trash: { id: "trash", name: "쓰레기 방", caste: "minor", desc: "노쇠한 개미들이 시체와 폐기물 처리" },
-  barracks: { id: "barracks", name: "병정 대기실", caste: "soldier", desc: "병정개미가 경계 및 출격을 대기" },
-  empty: { id: "empty", name: "빈 방", caste: "none", desc: "유휴 개미들이 휴식하는 다목적 공간" }
+  queen: { id: "queen", name: "여왕의 방", caste: "gardener", task: "nursery", desc: "여왕개미가 산란하는 중심 방" },
+  storage: { id: "storage", name: "창고", caste: "minor", task: "logistics", desc: "채집한 이파리와 꽃잎 임시 보관" },
+  workshop: { id: "workshop", name: "작업실", caste: "media", task: "process", desc: "이파리를 자르고 세척하여 가공" },
+  egg: { id: "egg", name: "알 방", caste: "gardener", task: "nursery", desc: "산란된 알을 보호하고 관리" },
+  larva: { id: "larva", name: "애벌레 방", caste: "gardener", task: "nursery", desc: "애벌레에게 버섯을 먹여 양육" },
+  pupa: { id: "pupa", name: "번데기 방", caste: "gardener", task: "nursery", desc: "번데기가 우화할 때까지 보호" },
+  newborn: { id: "newborn", name: "신생 개미 방", caste: "gardener", task: "nursery", desc: "갓 태어난 개미가 외골격을 굳히는 곳" },
+  princess: { id: "princess", name: "공주개미 방", caste: "gardener", task: "nursery", desc: "결혼비행을 앞둔 공주개미 대기실" },
+  male: { id: "male", name: "수개미 방", caste: "gardener", task: "nursery", desc: "결혼비행을 앞둔 수개미 대기실" },
+  fungus: { id: "fungus", name: "버섯 농장 방", caste: "gardener", task: "fungus", desc: "가공된 잎으로 공생 버섯 재배" },
+  trash: { id: "trash", name: "쓰레기 방", caste: "minor", task: "trash", desc: "노쇠한 개미들이 시체와 폐기물 처리" },
+  barracks: { id: "barracks", name: "병정 대기실", caste: "soldier", task: "guard", desc: "병정개미가 경계 및 출격을 대기" },
+  empty: { id: "empty", name: "빈 방", caste: "none", task: "none", desc: "유휴 개미들이 휴식하는 다목적 공간" }
 };
 
 const CASTE_TASKS = {
@@ -61,12 +62,13 @@ const CASTE_TASKS = {
 };
 const INITIAL_COLONY = {
   day: 1,
+  tickInDay: 0,
   season: "건기",
   temp: 25.0,
   humid: 92,
-  leaves: 15,
-  processedLeaves: 10,
-  fungus: 20,
+  leaves: 20,
+  processedLeaves: 15,
+  fungus: 30,
   trash: 0,
   ants: {
     queen: 1,
@@ -90,7 +92,7 @@ const INITIAL_COLONY = {
   initialRooms: [
     { index: 1, type: "queen", stock: 0 },
     { index: 2, type: "larva", stock: 0 },
-    { index: 5, type: "fungus", stock: 20 },
+    { index: 5, type: "fungus", stock: 30 },
     { index: 6, type: "trash", stock: 0 }
   ]
 };
@@ -117,3 +119,5 @@ const THREAT_EVENTS = {
     desc: "버섯 농장에 유해 곰팡이가 번졌습니다. 정원사개미들이 긴급 방역에 나서며 일부 희생됩니다."
   }
 };
+
+
