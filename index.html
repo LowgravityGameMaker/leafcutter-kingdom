@@ -19,19 +19,19 @@
   <div id="app">
     <header id="top-bar">
       <div class="stat-row">
-        <span>잎: <strong id="stat-leaves">0</strong></span>
-        <span>버섯: <strong id="stat-fungus">0</strong></span>
-        <span>총 개미: <strong id="stat-ants">0</strong></span>
+        <span>잎 <strong id="stat-leaves">0</strong></span>
+        <span>버섯 <strong id="stat-fungus">0</strong></span>
+        <span>개미 <strong id="stat-ants">0</strong></span>
       </div>
       <div class="stat-row">
-        <span>온도: <strong id="stat-temp">25.0</strong>C</span>
-        <span>습도: <strong id="stat-humid">92</strong>%</span>
-        <span>계절: <strong id="stat-season">건기</strong> (<span id="stat-day">1</span>일)</span>
+        <span><strong id="stat-temp">25.0</strong>C / <strong id="stat-humid">92</strong>%</span>
+        <span><strong id="stat-season">건기</strong> <strong id="stat-day">1</strong>일 (<span id="stat-progress">0</span>%)</span>
       </div>
       <div class="action-row">
+        <button id="btn-pause" type="button">[일시정지]</button>
         <button id="btn-pop-ants" type="button">[개체수]</button>
-        <button id="btn-mating" type="button" disabled>[짝짓기 대기]</button>
-        <button id="btn-expand" type="button" disabled>[방 확장 +1]</button>
+        <button id="btn-mating" type="button" disabled>[짝짓기]</button>
+        <button id="btn-expand" type="button" disabled>[방확장]</button>
       </div>
     </header>
 
