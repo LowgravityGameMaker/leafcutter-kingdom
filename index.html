@@ -1,1 +1,76 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <title>Leafcutter Kingdom</title>
+  <script>
+    (function () {
+      var v = Date.now();
+      document.write('<link rel="stylesheet" href="style.css?v=' + v + '">');
+      window.__APP_VER__ = v;
+    })();
+  </script>
+</head>
+<body>
+  <div id="app">
+    <header id="top-bar">
+      <div class="stat-row">
+        <span>잎: <strong id="stat-leaves">0</strong></span>
+        <span>버섯: <strong id="stat-fungus">0</strong></span>
+        <span>총 개미: <strong id="stat-ants">0</strong></span>
+      </div>
+      <div class="stat-row">
+        <span>온도: <strong id="stat-temp">25.0</strong>C</span>
+        <span>습도: <strong id="stat-humid">92</strong>%</span>
+        <span>계절: <strong id="stat-season">건기</strong> (<span id="stat-day">1</span>일)</span>
+      </div>
+      <div class="action-row">
+        <button id="btn-pop-ants" type="button">[개체수]</button>
+        <button id="btn-mating" type="button" disabled>[짝짓기 대기]</button>
+        <button id="btn-expand" type="button" disabled>[방 확장 +1]</button>
+      </div>
+    </header>
 
+    <main id="nest-viewport">
+      <div id="nest-grid" aria-label="개미굴 단면도"></div>
+    </main>
+
+    <section id="log-bar">
+      <div id="event-log">여왕개미가 새로운 굴에 정착했습니다.</div>
+    </section>
+
+    <footer id="control-panel">
+      <div id="caste-tabs">
+        <button type="button" class="tab-btn active" data-caste="gardener">정원사</button>
+        <button type="button" class="tab-btn" data-caste="minor">소형</button>
+        <button type="button" class="tab-btn" data-caste="media">중형</button>
+        <button type="button" class="tab-btn" data-caste="soldier">병정</button>
+      </div>
+      <div id="task-controls"></div>
+    </footer>
+  </div>
+
+  <div id="modal-overlay" class="hidden">
+    <div id="modal-box">
+      <div id="modal-header">
+        <strong id="modal-title">알림</strong>
+        <button id="modal-close" type="button">[X]</button>
+      </div>
+      <div id="modal-body"></div>
+      <div id="modal-footer"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var v = window.__APP_VER__ || Date.now();
+      document.write('<script src="data.js?v=' + v + '"><\/script>');
+      document.write('<script src="game.js?v=' + v + '"><\/script>');
+    })();
+  </script>
+</body>
+</html>
